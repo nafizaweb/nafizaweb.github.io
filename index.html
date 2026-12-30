@@ -3,388 +3,645 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>نافذة ويب | Nafiza Web — مواقع احترافية لبيزنسك</title>
-<meta name="description" content="نافذة ويب بتعمل مواقع احترافية للعيادات والمطاعم والمحلات: عربي وإنجليزي، حجز على واتساب، ولوحة تحكم تعدّل منها بنفسك. الموقع الأساسي بـ 1000 جنيه.">
+<title>نافذة ويب | Nafiza Web — ادخل من النافذة</title>
+<meta name="description" content="نافذة ويب بتعمل مواقع للعيادات والمطاعم والمحلات: عربي وإنجليزي، حجز على واتساب، ولوحة تحكم تعدّل منها بنفسك. الموقع الأساسي بـ 1000 جنيه، وتشوف نسخة باسمك قبل ما تدفع.">
 <meta property="og:title" content="نافذة ويب — بوابتك الرقمية لعملاء أكثر">
-<meta property="og:description" content="مواقع احترافية للعيادات والمطاعم والمحلات. عربي وإنجليزي، حجز على واتساب، ولوحة تحكم سهلة. الموقع الأساسي بـ 1000 جنيه.">
+<meta property="og:description" content="مواقع للعيادات والمطاعم والمحلات. عربي وإنجليزي، حجز على واتساب، لوحة تحكم. الموقع الأساسي بـ 1000 جنيه.">
 <meta property="og:image" content="https://nafizaweb.github.io/og.png">
 <meta property="og:url" content="https://nafizaweb.github.io/">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#070F24">
+<meta name="theme-color" content="#F3EFE7">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>
+  // الحركة بتشتغل بس لو المستخدم مش قافلها من إعدادات جهازه
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+</script>
 <style>
 :root{
-  --bg:#070F24; --bg2:#0B1735; --card:#0F1D40; --line:rgba(148,163,184,.14);
-  --text:#E2E8F0; --muted:#94A3B8; --teal:#5EEAD4; --cyan:#22D3EE; --indigo:#818CF8;
-  --grad:linear-gradient(120deg,#5EEAD4,#22D3EE 50%,#818CF8);
+  --paper:#F3EFE7; --paper2:#E8E2D6; --ink:#0E0E0E; --ink2:#1B1B1A;
+  --acc:#FF4D1F; --muted:#6F6A61; --line:rgba(14,14,14,.14); --line-l:rgba(243,239,231,.16);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Alexandria,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
-.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.en{font-family:"Plus Jakarta Sans",sans-serif;letter-spacing:-.02em}
+[hidden]{display:none!important}
+img,svg{display:block}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;direction:ltr;unicode-bidi:isolate;font-size:12px;letter-spacing:.02em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.label{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:var(--muted)}
+.label:before{content:"";width:28px;height:2px;background:var(--acc)}
+.acc{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 28px;border-radius:999px;font-weight:700;font-size:15px;border:2px solid var(--ink);transition:transform .25s,background .25s,color .25s;font-family:inherit;cursor:pointer;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-acc{background:var(--acc);color:var(--ink)}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-line{background:transparent}
+.btn .arr{display:inline-block;transition:transform .25s}
+.btn:hover .arr{transform:translateX(-5px)}
 
-/* nav */
-header{position:sticky;top:0;z-index:50;background:rgba(7,15,36,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800}
-.brand img{width:40px;height:40px}
-.brand .en{font-size:21px}
-.links{display:flex;gap:26px;font-weight:600;color:var(--muted);font-size:15px}
-.links a:hover{color:var(--text)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:999px;font-weight:700;font-size:15px;transition:.2s;border:1px solid transparent;cursor:pointer;font-family:inherit}
-.btn-main{background:var(--grad);color:#04102A;box-shadow:0 10px 30px rgba(34,211,238,.28)}
-.btn-main:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(34,211,238,.4)}
-.btn-ghost{border-color:var(--line);background:rgba(255,255,255,.04)}
-.btn-ghost:hover{background:rgba(255,255,255,.09)}
-.menu-btn{display:none;background:none;border:0;color:var(--text);font-size:26px;cursor:pointer}
+/* ---------- header ---------- */
+.progress{position:fixed;top:0;right:0;left:0;height:3px;background:var(--acc);transform-origin:right;transform:scaleX(0);z-index:100}
+.hdr-brand{position:fixed;top:18px;right:24px;z-index:90;display:flex;align-items:center;gap:10px;color:#fff;mix-blend-mode:difference;font-weight:800;font-size:18px}
+.hdr-brand svg{width:34px;height:34px}
+.hdr-brand .mono{font-size:15px;font-weight:700}
+.hdr-cta{position:fixed;top:14px;left:24px;z-index:90;padding:10px 20px;font-size:14px}
 
-/* hero */
-.hero{position:relative;padding:80px 0 70px;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:0;background:
-  radial-gradient(600px 380px at 85% 10%,rgba(34,211,238,.16),transparent 70%),
-  radial-gradient(520px 380px at 10% 80%,rgba(99,102,241,.18),transparent 70%);pointer-events:none}
-.hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);opacity:.5;pointer-events:none}
-.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr 1fr;gap:50px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:14px;color:var(--muted);font-weight:600}
-.pill b{color:var(--teal)}
-h1{font-size:clamp(36px,5.2vw,62px);line-height:1.25;font-weight:900;margin:20px 0 18px}
-.lead{font-size:19px;color:var(--muted);max-width:540px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.checks{display:flex;gap:20px;flex-wrap:wrap;margin-top:26px;color:var(--muted);font-size:14px;font-weight:600}
-.checks span:before{content:"✓";color:var(--teal);margin-left:6px;font-weight:900}
+/* ---------- intro ---------- */
+.intro{position:relative;background:var(--paper)}
+.intro-title{text-align:center;font-weight:900;font-size:clamp(54px,11vw,176px);line-height:1.02;letter-spacing:-.01em;padding:120px 16px 30px}
+.intro-meta{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 24px 30px;color:var(--muted);font-size:14px}
+.portal{position:relative;background:var(--ink);color:var(--paper);min-height:100vh;overflow:hidden}
+.portal-inner{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px}
+.portal-copy .mono{color:#9b968c;font-size:13px}
+.portal-copy .big{display:block;font-size:clamp(60px,12.5vw,200px);font-weight:900;color:var(--acc);line-height:1.05;margin:10px 0 18px}
+.portal-copy p{max-width:620px;margin:0 auto;color:#cfc9bd;font-size:clamp(16px,1.6vw,20px);font-weight:300}
+.portal-bar{display:none}
+.scroll-hint{display:inline-flex;align-items:center;gap:10px}
+.scroll-hint i{width:22px;height:34px;border:2px solid currentColor;border-radius:12px;position:relative}
+.scroll-hint i:after{content:"";position:absolute;top:6px;left:50%;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--acc);animation:wheel 1.6s infinite}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}100%{transform:translateY(12px);opacity:0}}
 
-/* browser mockup */
-.browser{border-radius:18px;background:#0C1838;border:1px solid rgba(148,163,184,.22);box-shadow:0 40px 80px rgba(0,0,0,.5),0 0 0 1px rgba(34,211,238,.06);overflow:hidden;transform:perspective(1400px) rotateY(8deg) rotateX(3deg)}
-.bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line);background:#0A1530}
-.bar i{width:11px;height:11px;border-radius:50%;display:block}
-.bar .url{flex:1;margin-right:10px;background:rgba(255,255,255,.05);border-radius:8px;padding:3px 12px;font-size:12px;color:var(--muted);direction:ltr;text-align:left;font-family:"Plus Jakarta Sans",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.screen{position:relative;height:380px;overflow:hidden;background:#06121F}
-.screen iframe{position:absolute;top:0;right:0;width:1280px;height:950px;border:0;transform:scale(.42);transform-origin:top right;pointer-events:none}
-.browser-wrap{position:relative}
-.float{position:absolute;background:rgba(15,29,64,.92);border:1px solid rgba(148,163,184,.2);border-radius:14px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 16px 40px rgba(0,0,0,.4);display:flex;align-items:center;gap:8px;backdrop-filter:blur(8px)}
-.float .d{width:30px;height:30px;border-radius:9px;background:var(--grad);display:grid;place-items:center;color:#04102A;font-size:15px}
-.f1{bottom:-18px;right:-14px}.f2{top:60px;left:-22px}
+.motion .intro{height:100vh;height:100svh;overflow:hidden}
+.motion .intro-title{position:absolute;top:12vh;left:0;right:0;padding:0 16px}
+.motion .intro-meta{position:absolute;bottom:22px;left:0;right:0}
+.motion .portal{position:absolute;inset:0;min-height:0;z-index:2;will-change:clip-path}
+.motion .portal-bar{display:flex;position:absolute;z-index:3;height:40px;align-items:center;gap:7px;padding:0 14px;background:var(--ink2);border-radius:14px 14px 0 0;color:#9b968c;will-change:transform}
+.portal-bar i{width:10px;height:10px;border-radius:50%;background:#4a4741}
+.portal-bar i:first-child{background:var(--acc)}
+.portal-bar .mono{margin-inline-start:auto;font-size:11.5px}
 
-/* sections */
-section{padding:90px 0}
-.head{text-align:center;max-width:680px;margin:0 auto 50px}
-.kicker{color:var(--cyan);font-weight:700;font-size:14px;letter-spacing:.04em}
-h2{font-size:clamp(28px,3.6vw,42px);font-weight:900;line-height:1.3;margin:8px 0 12px}
-.head p{color:var(--muted);font-size:17px}
+/* ---------- build ---------- */
+.build{background:var(--ink);color:var(--paper)}
+.build-in{max-width:1240px;margin:0 auto;padding:110px 24px 60px;display:grid;grid-template-columns:1fr 1.25fr;gap:60px;align-items:center}
+.motion .build-in{height:100vh;height:100svh;padding-top:80px;padding-bottom:30px}
+.build h2{font-size:clamp(28px,3.1vw,46px);font-weight:900;line-height:1.15;margin:14px 0 30px}
+.build .label{color:#9b968c}
+.steps{list-style:none;border-top:1px solid var(--line-l)}
+.step-item{display:grid;grid-template-columns:44px 1fr;gap:8px;padding:14px 0;border-bottom:1px solid var(--line-l);transition:opacity .4s}
+.step-item .n{font-family:"JetBrains Mono",monospace;font-size:13px;color:#7c776e;padding-top:5px;transition:color .4s}
+.step-item h3{font-size:19px;font-weight:700}
+.step-item p{font-size:14.5px;color:#aaa395;font-weight:300}
+.motion .step-item{opacity:.28}
+.motion .step-item p{max-height:0;overflow:hidden;transition:max-height .5s}
+.step-item.on{opacity:1}
+.step-item.on .n{color:var(--acc)}
+.motion .step-item.on p{max-height:80px}
 
-.fields{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
-.field{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 12px;text-align:center;font-weight:700;transition:.2s}
-.field:hover{border-color:rgba(34,211,238,.4);transform:translateY(-3px)}
-.field .ic{font-size:30px;display:block;margin-bottom:8px}
+.mock-stage{height:460px;display:grid;place-items:center}
+.mock{width:100%;height:100%;background:#fff;color:#0f172a;border-radius:16px;overflow:hidden;position:relative;display:flex;flex-direction:column;container-type:inline-size;box-shadow:0 0 0 0px #2a2a2a,0 40px 80px rgba(0,0,0,.45)}
+.mock-bar{flex:none;height:36px;background:#ECE8E1;display:flex;align-items:center;gap:6px;padding:0 12px;overflow:hidden}
+.mock-bar i{width:9px;height:9px;border-radius:50%;background:#cfc8bb}
+.mock-bar .u{margin-inline-start:12px;flex:1;background:#fff;border-radius:6px;padding:2px 10px;color:#8a8478;font-size:11px;white-space:nowrap;overflow:hidden}
+.mock-screen{position:relative;flex:1;overflow:hidden}
+.layer{position:absolute;inset:0}
+.wire{padding:18px;display:grid;grid-template-rows:auto 1fr auto;gap:16px;background:#fafaf8}
+.wire .row{display:flex;justify-content:space-between;gap:10px}
+.sk{background:#e6e2da;border-radius:8px;border:1.5px dashed #c9c2b4}
+.wire .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+.wire .col{display:flex;flex-direction:column;gap:10px;justify-content:center}
+.wire .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 
-.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.feat{background:linear-gradient(180deg,var(--card),rgba(15,29,64,.4));border:1px solid var(--line);border-radius:22px;padding:28px}
-.feat .ic{width:50px;height:50px;border-radius:14px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25);display:grid;place-items:center;font-size:24px;margin-bottom:16px}
-.feat h3{font-size:20px;font-weight:800;margin-bottom:6px}
-.feat p{color:var(--muted);font-size:15px}
-
-.work{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:28px;padding:36px}
-.work .browser{transform:none}
-.work .screen{height:330px}
-.work .screen iframe{transform:scale(.47)}
-.tag{display:inline-block;padding:3px 12px;border-radius:999px;background:rgba(94,234,212,.12);color:var(--teal);font-size:13px;font-weight:700;margin-bottom:10px}
-.work h3{font-size:28px;font-weight:900;margin-bottom:10px}
-.work ul{list-style:none;margin:16px 0 24px;color:var(--muted)}
-.work li{padding:5px 0}
-.work li:before{content:"◆";color:var(--cyan);font-size:10px;margin-left:10px;vertical-align:middle}
-
-.price-wrap{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:900px;margin:0 auto}
-.price{position:relative;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:34px}
-.price.best{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box;border:1.5px solid transparent}
-.price .badge{position:absolute;top:-14px;right:28px;background:var(--grad);color:#04102A;font-weight:800;font-size:13px;padding:4px 14px;border-radius:999px}
-.price h3{font-size:22px;font-weight:800}
-.amount{font-size:54px;font-weight:900;margin:8px 0 2px;line-height:1.2}
-.amount small{font-size:20px;color:var(--muted);font-weight:700}
-.price .note{color:var(--muted);font-size:14px;margin-bottom:20px}
-.price ul{list-style:none;margin-bottom:26px}
-.price li{padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}
-.price li:last-child{border:0}
-.price li:before{content:"✓";color:var(--teal);font-weight:900;margin-left:10px}
-.price .btn{width:100%}
-.guarantee{text-align:center;margin-top:28px;color:var(--muted)}
-.guarantee b{color:var(--text)}
-
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
-.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 24px}
-.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--grad);color:#04102A;font-weight:900;font-size:19px;margin-bottom:14px;font-family:"Plus Jakarta Sans"}
-.step h3{font-size:18px;font-weight:800;margin-bottom:4px}
-.step p{color:var(--muted);font-size:14.5px}
-
-.faq{max-width:780px;margin:0 auto}
-details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
-summary{cursor:pointer;padding:18px 22px;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"+";color:var(--cyan);font-size:24px;line-height:1;transition:.2s}
-details[open] summary:after{transform:rotate(45deg)}
-details p{padding:0 22px 20px;color:var(--muted)}
-
-.final{position:relative;text-align:center;border-radius:32px;padding:64px 28px;overflow:hidden;background:radial-gradient(500px 260px at 50% 0%,rgba(34,211,238,.22),transparent 70%),var(--bg2);border:1px solid var(--line)}
-.final h2{margin-bottom:12px}
-.final p{color:var(--muted);font-size:18px;max-width:560px;margin:0 auto 28px}
-.final .cta{justify-content:center}
-
-footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
-.reveal.in{opacity:1;transform:none}
-
-@media (max-width:980px){
-  .hero-grid,.work{grid-template-columns:1fr}
-  .browser{transform:none}
-  .fields{grid-template-columns:repeat(3,1fr)}
-  .feats{grid-template-columns:1fr 1fr}
-  .steps{grid-template-columns:1fr 1fr}
-  .links{display:none}
-  .links.open{display:flex;position:absolute;top:70px;right:0;left:0;flex-direction:column;background:var(--bg);padding:18px 22px;border-bottom:1px solid var(--line)}
-  .menu-btn{display:block}
-  .nav .btn-main{display:none}
-  .f2{left:8px}.f1{right:8px}
+.d{background:linear-gradient(180deg,#F4FBFA,#fff);padding:16px 20px;display:flex;flex-direction:column;gap:14px;font-family:Alexandria,sans-serif}
+.d-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px}
+.d-logo{font-weight:800;font-size:14px;color:#0F766E;white-space:nowrap}
+.d-links{color:#64748b;white-space:nowrap}
+.d-btn{display:inline-block;background:#0F766E;color:#fff;border-radius:999px;padding:8px 16px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.d-btn.sm{padding:5px 12px;font-size:11px}
+.d-hero{flex:1;display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:center}
+.d-tag{display:inline-block;background:#CCFBF1;color:#115E59;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;margin-bottom:8px}
+.d h4{font-size:32px;line-height:1.2;font-weight:900;color:#0f172a;margin-bottom:6px}
+.d h4 span{color:#0F766E}
+.d p{font-size:12.5px;color:#475569;margin-bottom:12px;line-height:1.6}
+.d-img{height:100%;max-height:220px;min-height:150px;border-radius:18px;background:radial-gradient(circle at 50% 40%,#99F6E4,#0F766E 75%);display:grid;place-items:center;font-size:64px}
+.d-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:10px;text-align:center}
+.d-stats b{display:block;font-size:17px;color:#0F766E}
+.d-stats small{font-size:10.5px;color:#64748b}
+.d-en{direction:ltr;text-align:left}
+.wa{position:absolute;bottom:14px;left:14px;width:48px;height:48px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 24px rgba(37,211,102,.45);z-index:3}
+.wa svg{width:26px;height:26px}
+.bubble{position:absolute;bottom:72px;left:14px;background:#fff;border-radius:14px 14px 14px 4px;padding:8px 12px;font-size:12px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.15);z-index:3;white-space:nowrap}
+.bubble small{display:block;color:#25D366;font-size:10px}
+@container (max-width:440px){
+  .d{padding:12px 14px}
+  .d-links{display:none}
+  .d-hero{grid-template-columns:1fr;align-content:start}
+  .d-img{order:-1;min-height:96px;max-height:110px;font-size:44px}
+  .d h4{font-size:24px}
 }
-@media (max-width:640px){
-  .hero{padding:50px 0}
-  .price-wrap,.feats,.steps{grid-template-columns:1fr}
-  .fields{grid-template-columns:1fr 1fr}
-  section{padding:64px 0}
-  .screen{height:250px}
-  .screen iframe{transform:scale(.27)}
-  .work{padding:20px}
-  .work .screen{height:240px}
-  .work .screen iframe{transform:scale(.25)}
-  .lead{font-size:17px}
+html:not(.motion) .wire,html:not(.motion) .d-en{display:none}
+
+/* ---------- fields (horizontal) ---------- */
+.fields{background:var(--paper);overflow:hidden}
+.fields-in{padding:110px 0 80px;display:flex;flex-direction:column;justify-content:center;gap:34px}
+.motion .fields-in{height:100vh;height:100svh;padding:70px 0 30px}
+.fields-head{padding:0 6vw;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.fields-head h2{font-size:clamp(32px,4.6vw,64px);font-weight:900;line-height:1.1;margin-top:10px}
+.fields-head .hint{color:var(--muted);font-size:14px}
+.track-wrap{overflow-x:auto;scrollbar-width:none}
+.motion .track-wrap{overflow:visible}
+.track{display:flex;gap:26px;width:max-content;padding:0 6vw}
+.panel{flex:none;width:min(80vw,900px);height:min(58vh,460px);display:grid;grid-template-columns:.85fr 1.15fr;gap:28px;background:var(--paper2);border:1px solid var(--line);border-radius:26px;padding:30px}
+.panel-txt{display:flex;flex-direction:column;justify-content:space-between}
+.panel .no{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted)}
+.panel h3{font-size:clamp(30px,3.6vw,48px);font-weight:900;line-height:1.1;margin:8px 0 10px}
+.panel p{color:var(--muted);font-size:15px}
+.panel ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.panel li{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--paper)}
+.pm{position:relative;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);box-shadow:0 30px 60px rgba(14,14,14,.18);border:1px solid rgba(0,0,0,.08)}
+.pm-bar{flex:none;height:28px;background:rgba(127,127,127,.16);display:flex;align-items:center;gap:5px;padding:0 10px}
+.pm-bar i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.35}
+.pm-bar .mono{margin-inline-start:auto;font-size:10px;opacity:.6}
+.pm-body{flex:1;padding:18px 20px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.pm-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;gap:8px}
+.pm-top b{font-size:14px;color:var(--ac)}
+.pm-h{font-size:clamp(22px,2.6vw,34px);font-weight:900;line-height:1.15}
+.pm-btn{align-self:flex-start;background:var(--ac);color:var(--bt,#fff);border-radius:999px;padding:7px 16px;font-size:12px;font-weight:700}
+.pm-rows{margin-top:auto;display:grid;gap:6px}
+.pm-row{display:flex;justify-content:space-between;font-size:12px;padding:7px 10px;border-radius:10px;background:rgba(127,127,127,.14)}
+.pm-row b{color:var(--ac)}
+.sample{position:absolute;top:36px;left:10px;font-size:10px;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:2px 8px;z-index:2}
+.panel-end{background:var(--ink);color:var(--paper);border-color:var(--ink);grid-template-columns:1fr;place-content:center;text-align:center;width:min(70vw,640px)}
+.panel-end h3{font-size:clamp(40px,6vw,84px)}
+.panel-end p{color:#aaa395;margin-bottom:24px}
+.panel-end .btn{border-color:var(--acc)}
+
+/* ---------- live demo ---------- */
+.live{padding:130px 0 120px;background:var(--paper)}
+.live-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:50px}
+.live-head h2{font-size:clamp(36px,5.4vw,80px);font-weight:900;line-height:1.05;margin-top:10px}
+.live-head p{max-width:380px;color:var(--muted)}
+.live-persp{perspective:1600px}
+.live-frame{border-radius:18px;overflow:hidden;background:var(--ink);box-shadow:0 50px 100px rgba(14,14,14,.25);transform-origin:50% 100%}
+.live-bar{height:40px;display:flex;align-items:center;gap:7px;padding:0 14px;color:#9b968c}
+.live-bar i{width:10px;height:10px;border-radius:50%;background:#4a4741}
+.live-bar i:first-child{background:var(--acc)}
+.live-bar .mono{margin-inline-start:auto}
+.live-screen{position:relative;overflow:hidden;height:560px;background:#06121F}
+.live-screen iframe{position:absolute;top:0;right:0;width:1280px;height:800px;border:0;transform-origin:top right}
+.live-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.live-note{color:var(--muted);font-size:13.5px;margin-top:14px}
+
+/* ---------- price ---------- */
+.price{background:var(--ink);color:var(--paper);padding:130px 0;overflow:hidden}
+.price-grid{display:grid;grid-template-columns:1fr;gap:30px}
+.price-body{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.price .label{color:#9b968c}
+.price-num{font-weight:900;line-height:.9;color:var(--acc);font-size:clamp(120px,21vw,330px);letter-spacing:-.03em;display:flex;align-items:baseline;gap:18px;direction:ltr;justify-content:flex-start;margin-top:10px}
+.price-num .cur{font-size:clamp(26px,3vw,44px);color:var(--paper);font-weight:700;direction:rtl;letter-spacing:0}
+.price h2{font-size:clamp(28px,3.4vw,46px);font-weight:900;line-height:1.2;margin:14px 0 24px}
+.incl{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin-bottom:26px}
+.incl li{padding:10px 0;border-bottom:1px solid var(--line-l);font-size:15px;display:flex;gap:10px}
+.incl li:before{content:"+";color:var(--acc);font-weight:900}
+.promise{border:1.5px dashed var(--acc);border-radius:18px;padding:18px 20px;margin-bottom:26px;font-size:15px;color:#d8d2c6}
+.promise b{color:var(--paper)}
+.price .btn-acc{border-color:var(--acc)}
+.extras{color:#9b968c;font-size:13.5px;margin-top:16px}
+
+/* ---------- process (stacking cards) ---------- */
+.process{padding:130px 0 60px;background:var(--paper)}
+.process h2{font-size:clamp(34px,5vw,72px);font-weight:900;line-height:1.08;margin:10px 0 60px}
+.card{position:sticky;top:calc(90px + var(--i) * 24px);min-height:320px;border-radius:30px;padding:44px;margin-bottom:46px;display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:start;border:1px solid var(--line);box-shadow:0 -14px 40px rgba(14,14,14,.07);transform-origin:50% 0}
+.card .num{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:clamp(64px,9vw,130px);line-height:.9}
+.card h3{font-size:clamp(26px,3vw,40px);font-weight:900;margin-bottom:10px}
+.card p{font-size:17px;max-width:560px;opacity:.8}
+.c1{background:var(--paper2)}
+.c2{background:var(--ink);color:var(--paper)}
+.c2 .num{color:var(--acc)}
+.c3{background:var(--acc);color:var(--ink)}
+.c4{background:#fff}
+.c4 .num{color:var(--acc)}
+
+/* ---------- faq ---------- */
+.faq{padding:90px 0 130px;background:var(--paper)}
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+.faq h2{font-size:clamp(34px,4.4vw,60px);font-weight:900;line-height:1.1;margin-top:10px;position:sticky;top:100px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:24px 0;font-weight:700;font-size:clamp(17px,1.6vw,21px);list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:20px;transition:.3s}
+details[open] summary:after{transform:rotate(45deg);background:var(--acc);border-color:var(--acc)}
+details p{padding:0 0 24px;color:var(--muted);max-width:640px}
+
+/* ---------- cta ---------- */
+.cta{background:var(--acc);color:var(--ink);overflow:hidden}
+.marquee{background:var(--ink);color:var(--paper);direction:ltr;overflow:hidden;white-space:nowrap;padding:16px 0}
+.marquee-track{display:inline-flex;animation:mq 28s linear infinite}
+.marquee span{direction:rtl;font-size:clamp(20px,2.4vw,32px);font-weight:800;padding:0 28px;display:inline-flex;align-items:center;gap:56px}
+.marquee span:after{content:"✦";color:var(--acc)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.cta-in{padding:120px 0 110px;text-align:center}
+.cta h2{font-size:clamp(46px,9vw,150px);font-weight:900;line-height:1.02;letter-spacing:-.01em}
+.cta p{font-size:clamp(16px,1.6vw,20px);max-width:560px;margin:24px auto 36px}
+.cta .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{background:var(--ink);color:#9b968c;padding:28px 0;font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer b{color:var(--paper)}
+
+/* ---------- reveal ---------- */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em 0 .2em;margin:-.12em 0 -.2em}
+.wi{display:inline-block;will-change:transform}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .build-in{grid-template-columns:1fr;gap:22px;align-content:center}
+  .motion .build-in{padding-top:76px}
+  .build h2{margin:8px 0 14px;font-size:28px}
+  .motion .step-item{display:none}
+  .motion .step-item.on{display:grid}
+  .mock-stage{height:min(44vh,360px)}
+  .motion .build-in{padding-bottom:16px}
+  .panel{grid-template-columns:1fr;grid-template-rows:auto 1fr;width:84vw;height:min(64vh,560px);padding:22px;gap:16px}
+  .panel ul{display:none}
+  .panel-end{width:76vw}
+  .price-body,.faq-grid{grid-template-columns:1fr}
+  .price-body{gap:10px}
+  .faq h2{position:static}
+  .card{grid-template-columns:1fr;gap:10px;padding:30px;min-height:260px;top:calc(76px + var(--i) * 16px)}
+}
+@media (max-width:560px){
+  .hdr-brand .mono{display:none}
+  .intro-meta{font-size:12px}
+  .intro-meta .mono{display:none}
+  .incl{grid-template-columns:1fr}
+  .panel h3{font-size:28px}
+  .panel p{font-size:13.5px}
+  .live,.price,.process{padding-top:90px}
+  .cta-in{padding:80px 0}
 }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap nav">
-    <a href="#" class="brand"><img src="favicon.svg" alt="نافذة ويب"><span class="en">Nafiza <span class="grad">Web</span></span></a>
-    <nav class="links" id="links">
-      <a href="#fields">لمين؟</a>
-      <a href="#features">الموقع فيه إيه</a>
-      <a href="#work">شغلنا</a>
-      <a href="#pricing">السعر</a>
-      <a href="#how">إزاي بنشتغل</a>
-      <a href="#faq">أسئلة</a>
-    </nav>
-    <a class="btn btn-main" href="#contact">اطلب موقعك</a>
-    <button class="menu-btn" aria-label="القايمة" onclick="document.getElementById('links').classList.toggle('open')">☰</button>
-  </div>
-</header>
+<div class="progress"></div>
+<a href="#" class="hdr-brand" aria-label="نافذة ويب">
+  <svg viewBox="0 0 100 100" fill="none" stroke="#fff"><rect x="12" y="16" width="76" height="68" rx="12" stroke-width="7"/><line x1="12" y1="34" x2="88" y2="34" stroke-width="6"/><line x1="50" y1="34" x2="50" y2="84" stroke-width="6"/><line x1="12" y1="59" x2="88" y2="59" stroke-width="6"/><rect x="53" y="37" width="32" height="19" fill="#fff" stroke="none"/></svg>
+  <span>نافذة ويب</span><span class="mono">Nafiza Web</span>
+</a>
+<a href="#contact" class="btn btn-acc hdr-cta">اطلب موقعك</a>
 
 <main>
-<!-- HERO -->
-<div class="hero">
-  <div class="wrap hero-grid">
+<!-- ================= INTRO ================= -->
+<section class="intro" id="intro">
+  <h1 class="intro-title">بوابتك الرقمية</h1>
+  <div class="portal-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">nafizaweb.github.io</span></div>
+  <div class="portal">
+    <div class="portal-inner">
+      <div class="portal-copy">
+        <span class="mono">// ادخل من النافذة</span>
+        <strong class="big">لعملاء أكثر</strong>
+        <p>بنعمل مواقع للعيادات والمطاعم والمحلات. موقع شغال لك 24 ساعة، والزبون يحجز منه على واتساب في دقيقة.</p>
+      </div>
+    </div>
+  </div>
+  <div class="intro-meta">
+    <span class="scroll-hint"><i></i>انزل لتحت وادخل</span>
+    <span class="mono">WEB STUDIO — EGYPT</span>
+    <span>الموقع الأساسي بـ <b class="acc">1000ج</b></span>
+  </div>
+</section>
+
+<!-- ================= BUILD ================= -->
+<section class="build" id="build">
+  <div class="build-in">
     <div>
-      <span class="pill">موقعك الأساسي بـ <b>1000 جنيه</b> بس</span>
-      <h1>بوابتك الرقمية<br><span class="grad">لعملاء أكثر</span></h1>
-      <p class="lead">بنعمل مواقع احترافية للعيادات والمطاعم والمحلات. عربي وإنجليزي، والحجز بيوصلك على واتساب، ولوحة تحكم تعدّل منها بنفسك.</p>
-      <div class="cta">
-        <a class="btn btn-main" href="#contact">اطلب موقعك</a>
-        <a class="btn btn-ghost" href="https://nafizaweb.github.io/lumaa-dental/" target="_blank" rel="noopener">شوف نموذج حي ↗</a>
-      </div>
-      <div class="checks"><span>نسخة تجريبية قبل ما تدفع</span><span>شغال على الموبايل</span><span>استضافة ببلاش</span></div>
+      <span class="label">شوف الموقع بيتبني قدامك</span>
+      <h2 data-split>من فكرة على ورق<br>لموقع <span class="acc">بيجيب زباين</span></h2>
+      <ol class="steps">
+        <li class="step-item on"><span class="n">01</span><div><h3>التخطيط</h3><p>بنرتّب إيه اللي الزبون محتاج يشوفه الأول: الخدمات، الأسعار، الحجز.</p></div></li>
+        <li class="step-item"><span class="n">02</span><div><h3>التصميم</h3><p>ألوان وخطوط على مقاس البيزنس بتاعك، مش قالب متكرر.</p></div></li>
+        <li class="step-item"><span class="n">03</span><div><h3>عربي و English</h3><p>زرار واحد يقلب الموقع كله، فبيوصل لكل الناس.</p></div></li>
+        <li class="step-item"><span class="n">04</span><div><h3>الحجز على واتساب</h3><p>الزبون يدوس "احجز"، والرسالة توصلك على طول.</p></div></li>
+        <li class="step-item"><span class="n">05</span><div><h3>على الموبايل</h3><p>أغلب زباينك هيفتحوا من الموبايل، فالموقع بيترتّب لوحده على أي شاشة.</p></div></li>
+      </ol>
     </div>
-    <div class="browser-wrap">
-      <div class="browser">
-        <div class="bar"><i style="background:#F87171"></i><i style="background:#FBBF24"></i><i style="background:#34D399"></i><span class="url">nafizaweb.github.io/lumaa-dental</span></div>
-        <div class="screen"><iframe src="https://nafizaweb.github.io/lumaa-dental/" title="نموذج موقع عيادة أسنان" loading="lazy" tabindex="-1"></iframe></div>
-      </div>
-      <div class="float f1"><span class="d">✆</span>حجز على واتساب</div>
-      <div class="float f2"><span class="d">⇄</span>عربي / English</div>
-    </div>
-  </div>
-</div>
-
-<!-- FIELDS -->
-<section id="fields">
-  <div class="wrap">
-    <div class="head reveal">
-      <div class="kicker">لمين؟</div>
-      <h2>موقع لأي بيزنس عايز <span class="grad">عملاء أكثر</span></h2>
-      <p>بدأنا بالعيادات، وبنعمل مواقع لأي مجال محتاج الناس تلاقيه وتتواصل معاه بسهولة.</p>
-    </div>
-    <div class="fields reveal">
-      <div class="field"><span class="ic">🦷</span>عيادات</div>
-      <div class="field"><span class="ic">🍽️</span>مطاعم وكافيهات</div>
-      <div class="field"><span class="ic">🛍️</span>محلات</div>
-      <div class="field"><span class="ic">💇</span>صالونات وبيوتي</div>
-      <div class="field"><span class="ic">📚</span>مراكز تعليمية</div>
-      <div class="field"><span class="ic">🏋️</span>جيم ورياضة</div>
-    </div>
-  </div>
-</section>
-
-<!-- FEATURES -->
-<section id="features" style="background:var(--bg2)">
-  <div class="wrap">
-    <div class="head reveal">
-      <div class="kicker">الموقع فيه إيه</div>
-      <h2>كل اللي محتاجه <span class="grad">في مكان واحد</span></h2>
-    </div>
-    <div class="feats">
-      <div class="feat reveal"><div class="ic">🌐</div><h3>عربي وإنجليزي</h3><p>زرار واحد يقلب الموقع كله للإنجليزي، فبيوصل لكل زبون.</p></div>
-      <div class="feat reveal"><div class="ic">💬</div><h3>حجز على واتساب</h3><p>الزبون يدوس "احجز"، والرسالة توصلك على واتساب على طول ومعاها الخدمة اللي عايزها.</p></div>
-      <div class="feat reveal"><div class="ic">🎛️</div><h3>لوحة تحكم سهلة</h3><p>تغيّر الأسعار والمواعيد والأرقام بنفسك، من غير ما ترجعلنا.</p></div>
-      <div class="feat reveal"><div class="ic">📱</div><h3>شكله حلو على الموبايل</h3><p>معظم زباينك هيفتحوا من الموبايل، فالموقع معمول على الموبايل الأول.</p></div>
-      <div class="feat reveal"><div class="ic">⚡</div><h3>سريع وخفيف</h3><p>بيفتح بسرعة حتى لو النت ضعيف، فالزبون ما يزهقش ويقفل.</p></div>
-      <div class="feat reveal"><div class="ic">📍</div><h3>العنوان والمواعيد</h3><p>خريطة جوجل ومواعيد العمل وأرقام التواصل، كلها واضحة قدام الزبون.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- WORK -->
-<section id="work">
-  <div class="wrap">
-    <div class="head reveal">
-      <div class="kicker">شغلنا</div>
-      <h2>جرّب <span class="grad">النموذج بنفسك</span></h2>
-      <p>ده نموذج لعيادة أسنان، وبالشكل ده هيبقى موقعك، باسمك وصورك وأسعارك.</p>
-    </div>
-    <div class="work reveal">
-      <div class="browser">
-        <div class="bar"><i style="background:#F87171"></i><i style="background:#FBBF24"></i><i style="background:#34D399"></i><span class="url">nafizaweb.github.io/lumaa-dental</span></div>
-        <div class="screen"><iframe src="https://nafizaweb.github.io/lumaa-dental/" title="نموذج لُمعة لطب الأسنان" loading="lazy" tabindex="-1"></iframe></div>
-      </div>
-      <div>
-        <span class="tag">نموذج — عيادة أسنان</span>
-        <h3>لُمعة لطب الأسنان</h3>
-        <ul>
-          <li>عربي وإنجليزي بزرار واحد</li>
-          <li>الخدمات والأسعار وصور قبل وبعد</li>
-          <li>زرار حجز بيفتح واتساب العيادة</li>
-          <li>لوحة تحكم لتعديل الأرقام والأسعار</li>
-        </ul>
-        <div class="cta" style="margin-top:0">
-          <a class="btn btn-main" href="https://nafizaweb.github.io/lumaa-dental/" target="_blank" rel="noopener">افتح الموقع ↗</a>
-          <a class="btn btn-ghost" href="https://nafizaweb.github.io/lumaa-dental/admin.html" target="_blank" rel="noopener">جرّب لوحة التحكم</a>
+    <div class="mock-stage">
+      <div class="mock">
+        <div class="mock-bar"><i></i><i></i><i></i><span class="u mono">smile-clinic.example</span></div>
+        <div class="mock-screen">
+          <div class="layer wire" aria-hidden="true">
+            <div class="row"><div class="sk" style="width:120px;height:18px"></div><div class="sk" style="width:180px;height:18px"></div><div class="sk" style="width:60px;height:22px;border-radius:99px"></div></div>
+            <div class="hero"><div class="col"><div class="sk" style="width:70px;height:14px"></div><div class="sk" style="height:34px"></div><div class="sk" style="height:34px;width:80%"></div><div class="sk" style="height:12px"></div><div class="sk" style="width:110px;height:30px;border-radius:99px"></div></div><div class="sk" style="min-height:140px"></div></div>
+            <div class="stats"><div class="sk" style="height:46px"></div><div class="sk" style="height:46px"></div><div class="sk" style="height:46px"></div></div>
+          </div>
+          <div class="layer d d-ar">
+            <div class="d-nav blk"><span class="d-logo">🦷 عيادة الابتسامة</span><span class="d-links">الخدمات · الأسعار · المواعيد</span><span class="d-btn sm">احجز</span></div>
+            <div class="d-hero">
+              <div><span class="d-tag blk">مفتوح النهارده لحد 10م</span><h4 class="blk">ابتسامتك<br><span>في إيد أمينة</span></h4><p class="blk">كشف وتنظيف وتقويم بأسعار واضحة من الأول.</p><span class="d-btn blk">احجز موعدك</span></div>
+              <div class="d-img blk">🦷</div>
+            </div>
+            <div class="d-stats blk"><div><b>200ج</b><small>سعر الكشف</small></div><div><b>+10</b><small>سنين خبرة</small></div><div><b>7 أيام</b><small>في الأسبوع</small></div></div>
+          </div>
+          <div class="layer d d-en" aria-hidden="true">
+            <div class="d-nav"><span class="d-logo">🦷 Smile Clinic</span><span class="d-links">Services · Prices · Hours</span><span class="d-btn sm">Book</span></div>
+            <div class="d-hero">
+              <div><span class="d-tag">Open today until 10 PM</span><h4>Your smile,<br><span>in safe hands</span></h4><p>Check-ups, cleaning and braces with clear prices upfront.</p><span class="d-btn">Book now</span></div>
+              <div class="d-img">🦷</div>
+            </div>
+            <div class="d-stats"><div><b>200 EGP</b><small>Check-up</small></div><div><b>10+</b><small>Years</small></div><div><b>7 days</b><small>A week</small></div></div>
+          </div>
+          <div class="bubble">عايز أحجز كشف بكرة 👋<small>✓✓ اتبعتت على واتساب</small></div>
+          <div class="wa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.300-2.900c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.1 2.700 11.800 11.800 0 0 0 4.500 4c1.700.7 2.300.8 3.200.6.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.5-.3z"/></svg></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- PRICING -->
-<section id="pricing" style="background:var(--bg2)">
-  <div class="wrap">
-    <div class="head reveal">
-      <div class="kicker">السعر</div>
-      <h2>سعر واضح <span class="grad">من غير مفاجآت</span></h2>
+<!-- ================= FIELDS ================= -->
+<section class="fields" id="fields">
+  <div class="fields-in">
+    <div class="fields-head">
+      <div><span class="label">لكل بيزنس</span><h2 data-split>نافذة على <span class="acc">مقاسك</span></h2></div>
+      <span class="hint">كل موقع بألوانه وشخصيته، مش قالب واحد بيتكرر ←</span>
     </div>
-    <div class="price-wrap">
-      <div class="price best reveal">
-        <span class="badge">الأكثر طلبًا</span>
-        <h3>الموقع الأساسي</h3>
-        <div class="amount"><span class="grad">1000</span> <small>جنيه</small></div>
-        <div class="note">مرة واحدة، والاستضافة ببلاش</div>
-        <ul>
-          <li>صفحة رئيسية كاملة زي النموذج</li>
-          <li>عربي وإنجليزي</li>
-          <li>زرار حجز على واتساب</li>
-          <li>لوحة تحكم لتعديل الأسعار والأرقام</li>
-          <li>خريطة ومواعيد وأرقام التواصل</li>
-          <li>لينك جاهز تحطه على فيسبوك وإنستجرام</li>
-        </ul>
-        <a class="btn btn-main" href="#contact">اطلب موقعك</a>
+    <div class="track-wrap">
+      <div class="track">
+        <article class="panel">
+          <div class="panel-txt"><div><span class="no">01 / عيادات</span><h3>عيادات</h3><p>المريض يعرف الخدمات والأسعار والمواعيد، ويحجز من غير ما يتصل.</p></div><ul><li>حجز واتساب</li><li>قبل وبعد</li><li>الأسعار</li><li>الخريطة</li></ul></div>
+          <div class="pm" style="--bg:#F4FBFA;--fg:#0f172a;--ac:#0F766E"><span class="sample">مثال</span><div class="pm-bar"><i></i><i></i><i></i><span class="mono">smile-clinic</span></div><div class="pm-body"><div class="pm-top"><b>عيادة الابتسامة</b><span>الخدمات · الأسعار</span></div><div class="pm-h">ابتسامتك في إيد أمينة</div><span class="pm-btn">احجز كشف</span><div class="pm-rows"><div class="pm-row"><span>كشف</span><b>200ج</b></div><div class="pm-row"><span>تنظيف جير</span><b>350ج</b></div><div class="pm-row"><span>حشو عصب</span><b>900ج</b></div></div></div></div>
+        </article>
+        <article class="panel">
+          <div class="panel-txt"><div><span class="no">02 / مطاعم</span><h3>مطاعم وكافيهات</h3><p>منيو بالصور والأسعار، والأوردر يوصلك على واتساب جاهز.</p></div><ul><li>منيو كامل</li><li>أوردر واتساب</li><li>العروض</li></ul></div>
+          <div class="pm" style="--bg:#2A0F0D;--fg:#F8EBDD;--ac:#F5B83D;--bt:#2A0F0D"><span class="sample">مثال</span><div class="pm-bar"><i></i><i></i><i></i><span class="mono">beitna-food</span></div><div class="pm-body"><div class="pm-top"><b>مطعم بيتنا</b><span>المنيو · العروض</span></div><div class="pm-h">أكل البيت…<br>بس أحلى</div><span class="pm-btn">اطلب دلوقتي</span><div class="pm-rows"><div class="pm-row"><span>كشري كبير</span><b>45ج</b></div><div class="pm-row"><span>فتة شاورما</span><b>120ج</b></div><div class="pm-row"><span>ملوخية بالفراخ</span><b>140ج</b></div></div></div></div>
+        </article>
+        <article class="panel">
+          <div class="panel-txt"><div><span class="no">03 / صالونات</span><h3>صالونات وبيوتي</h3><p>الخدمات وصور الشغل والأسعار، والعميلة تحجز معادها بنفسها.</p></div><ul><li>معرض صور</li><li>حجز مواعيد</li><li>باكدجات</li></ul></div>
+          <div class="pm" style="--bg:#F7E3DE;--fg:#3B1F2B;--ac:#B23A5B"><span class="sample">مثال</span><div class="pm-bar"><i></i><i></i><i></i><span class="mono">rose-salon</span></div><div class="pm-body"><div class="pm-top"><b>صالون روز</b><span>الخدمات · الشغل</span></div><div class="pm-h">إطلالتك تبدأ من هنا</div><span class="pm-btn">احجزي معادك</span><div class="pm-rows"><div class="pm-row"><span>سشوار</span><b>150ج</b></div><div class="pm-row"><span>بروتين</span><b>900ج</b></div><div class="pm-row"><span>ميك أب سواريه</span><b>700ج</b></div></div></div></div>
+        </article>
+        <article class="panel">
+          <div class="panel-txt"><div><span class="no">04 / جيم</span><h3>جيم ورياضة</h3><p>الاشتراكات والمواعيد والمدربين، والاشتراك يبدأ برسالة.</p></div><ul><li>الاشتراكات</li><li>الجدول</li><li>المدربين</li></ul></div>
+          <div class="pm" style="--bg:#0B0B0B;--fg:#F2F2F2;--ac:#C8F135;--bt:#0B0B0B"><span class="sample">مثال</span><div class="pm-bar"><i></i><i></i><i></i><span class="mono">power-gym</span></div><div class="pm-body"><div class="pm-top"><b>باور جيم</b><span>الاشتراكات · الجدول</span></div><div class="pm-h">اتمرّن صح.<br>من أول يوم.</div><span class="pm-btn">اشترك</span><div class="pm-rows"><div class="pm-row"><span>شهر</span><b>500ج</b></div><div class="pm-row"><span>3 شهور</span><b>1300ج</b></div><div class="pm-row"><span>برايفت</span><b>1800ج</b></div></div></div></div>
+        </article>
+        <article class="panel panel-end">
+          <div><h3>وأي بيزنس<br><span class="acc">تاني؟</span></h3><p>محل، مركز دروس، مكتب، ورشة… لو عندك زباين، عندنا نافذة ليك.</p><a class="btn btn-acc" href="#contact">كلّمنا <span class="arr">←</span></a></div>
+        </article>
       </div>
-      <div class="price reveal">
-        <h3>إضافات حسب احتياجك</h3>
-        <div class="amount" style="font-size:34px">حسب الطلب</div>
-        <div class="note">بنتفق عليها قبل ما نبدأ</div>
-        <ul>
-          <li>دومين باسمك (زي yourname.com) بتكلفته</li>
-          <li>صفحات زيادة أو منيو كامل</li>
-          <li>تعديلات كبيرة بعد التسليم</li>
-          <li>تصميم لوجو أو بوستات</li>
-        </ul>
-        <a class="btn btn-ghost" href="#contact">اسأل على إضافة</a>
-      </div>
-    </div>
-    <p class="guarantee reveal"><b>تشوف قبل ما تدفع:</b> بنعملّك نسخة تجريبية باسمك، ولو ما عجبتكش مش هتدفع حاجة.</p>
-  </div>
-</section>
-
-<!-- HOW -->
-<section id="how">
-  <div class="wrap">
-    <div class="head reveal">
-      <div class="kicker">إزاي بنشتغل</div>
-      <h2>من الرسالة للموقع <span class="grad">في 4 خطوات</span></h2>
-    </div>
-    <div class="steps">
-      <div class="step reveal"><h3>ابعتلنا بياناتك</h3><p>الاسم واللوجو والخدمات والأسعار والمواعيد وشوية صور.</p></div>
-      <div class="step reveal"><h3>نعملّك نسخة</h3><p>بنجهّز الموقع باسمك ونبعتلك اللينك تشوفه.</p></div>
-      <div class="step reveal"><h3>تعديلاتك</h3><p>تقولنا عايز تغيّر إيه، ونعدّله لحد ما يعجبك.</p></div>
-      <div class="step reveal"><h3>الموقع يشتغل</h3><p>تدفع وتستلم الموقع ولوحة التحكم، وتبدأ تنشر اللينك.</p></div>
     </div>
   </div>
 </section>
 
-<!-- FAQ -->
-<section id="faq" style="background:var(--bg2)">
+<!-- ================= LIVE ================= -->
+<section class="live" id="work">
   <div class="wrap">
-    <div class="head reveal">
-      <div class="kicker">أسئلة</div>
-      <h2>أسئلة <span class="grad">بتتسأل كتير</span></h2>
+    <div class="live-head">
+      <div><span class="label">نموذج حي</span><h2 data-split>مش كلام.<br><span class="acc">جرّبه بنفسك.</span></h2></div>
+      <p>ده موقع نموذج لعيادة أسنان، شغال دلوقتي على النت. افتحه من موبايلك، اقلبه إنجليزي، ودوس على "احجز".</p>
     </div>
-    <div class="faq reveal">
-      <details><summary>عندي صفحة فيسبوك، ليه محتاج موقع؟</summary><p>الصفحة مهمة، بس ناس كتير بتدوّر على جوجل مش فيسبوك. الموقع بيجمع خدماتك وأسعارك وعنوانك في مكان واحد شكله محترم، وبيدّي الزبون ثقة أكتر قبل ما يكلمك.</p></details>
+    <div class="live-persp">
+      <div class="live-frame">
+        <div class="live-bar"><i></i><i></i><i></i><span class="mono">nafizaweb.github.io/lumaa-dental</span></div>
+        <div class="live-screen"><iframe src="https://nafizaweb.github.io/lumaa-dental/" title="نموذج موقع عيادة أسنان" loading="lazy" tabindex="-1"></iframe></div>
+      </div>
+    </div>
+    <div class="live-cta">
+      <a class="btn btn-ink" href="https://nafizaweb.github.io/lumaa-dental/" target="_blank" rel="noopener">افتح الموقع <span class="arr">←</span></a>
+      <a class="btn btn-line" href="https://nafizaweb.github.io/lumaa-dental/admin.html" target="_blank" rel="noopener">جرّب لوحة التحكم</a>
+    </div>
+    <p class="live-note">الأرقام والبيانات اللي في النموذج للعرض بس.</p>
+  </div>
+</section>
+
+<!-- ================= PRICE ================= -->
+<section class="price" id="pricing">
+  <div class="wrap price-grid">
+    <span class="label">السعر</span>
+    <div class="price-num"><span class="count">1000</span><span class="cur">جنيه</span></div>
+    <div class="price-body">
+    <div>
+      <h2 data-split>موقعك الأساسي.<br>سعر واحد، <span class="acc">من غير مفاجآت.</span></h2>
+      <div class="promise"><b>تشوف قبل ما تدفع:</b> بنعملّك نسخة تجريبية باسمك وصورك، ولو ما عجبتكش مش هتدفع حاجة.</div>
+      <a class="btn btn-acc" href="#contact">اطلب نسختك <span class="arr">←</span></a>
+    </div>
+    <div>
+      <ul class="incl">
+        <li>صفحة رئيسية كاملة</li>
+        <li>عربي وإنجليزي</li>
+        <li>زرار حجز على واتساب</li>
+        <li>لوحة تحكم للأسعار والأرقام</li>
+        <li>الخريطة والمواعيد</li>
+        <li>استضافة ببلاش</li>
+      </ul>
+      <p class="extras">إضافات حسب الطلب: دومين باسمك (بتكلفته)، صفحات أو منيو زيادة، لوجو وبوستات.</p>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="process" id="how">
+  <div class="wrap">
+    <span class="label">إزاي بنشتغل</span>
+    <h2 data-split>من رسالة لموقع<br><span class="acc">في 4 خطوات</span></h2>
+    <div class="cards">
+      <div class="card c1" style="--i:0"><span class="num">01</span><div><h3>ابعتلنا بياناتك</h3><p>اسم البيزنس، اللوجو لو موجود، الخدمات والأسعار، المواعيد، وشوية صور. بس كده.</p></div></div>
+      <div class="card c2" style="--i:1"><span class="num">02</span><div><h3>نعملّك نسخة تجريبية</h3><p>بنجهّز الموقع باسمك وألوانك، ونبعتلك اللينك تفتحه من موبايلك.</p></div></div>
+      <div class="card c3" style="--i:2"><span class="num">03</span><div><h3>تعدّل براحتك</h3><p>تقولنا عايز تغيّر إيه، ونعدّل لحد ما الموقع يبقى زي ما في دماغك.</p></div></div>
+      <div class="card c4" style="--i:3"><span class="num">04</span><div><h3>الموقع يشتغل</h3><p>تدفع وتستلم الموقع ولوحة التحكم، وتحط اللينك على فيسبوك وإنستجرام وجوجل ماب.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq" id="faq">
+  <div class="wrap faq-grid">
+    <div><span class="label">أسئلة</span><h2 data-split>أسئلة<br><span class="acc">بتتسأل كتير</span></h2></div>
+    <div>
+      <details><summary>عندي صفحة فيسبوك، ليه محتاج موقع؟</summary><p>الصفحة مهمة، بس ناس كتير بتدوّر على جوجل مش فيسبوك. الموقع بيجمع خدماتك وأسعارك وعنوانك في مكان واحد شكله محترم، وبيدّي الزبون ثقة قبل ما يكلمك.</p></details>
       <details><summary>هدفع حاجة كل سنة؟</summary><p>الاستضافة ببلاش. لو عايز دومين باسمك (زي yourname.com) ده بيتجدد كل سنة بتكلفته. ومن غير دومين، الموقع بيشتغل على لينك ببلاش.</p></details>
-      <details><summary>أقدر أعدّل الموقع بنفسي؟</summary><p>أيوه، من لوحة التحكم تقدر تغيّر الأسعار والأرقام والمواعيد. ولو عايز تعديل أكبر، ابعتلنا.</p></details>
+      <details><summary>أقدر أعدّل الموقع بنفسي؟</summary><p>أيوه، من لوحة التحكم تغيّر الأسعار والأرقام والمواعيد. ولو عايز تعديل أكبر، ابعتلنا.</p></details>
       <details><summary>الموقع بياخد قد إيه؟</summary><p>أول ما توصلنا بياناتك كاملة، بنبعتلك النسخة التجريبية خلال أيام قليلة.</p></details>
       <details><summary>لازم أدفع الأول؟</summary><p>لأ. بتشوف النسخة التجريبية باسمك الأول، ولو عجبتك تدفع وتستلم.</p></details>
     </div>
   </div>
 </section>
 
-<!-- CONTACT -->
-<section id="contact">
-  <div class="wrap">
-    <div class="final reveal">
-      <h2>جاهز يبقى ليك <span class="grad">موقع؟</span></h2>
-      <p>ابعتلنا رسالة على فيسبوك باسم البيزنس ومجاله، وهنرد عليك ونبدأ النسخة التجريبية.</p>
-      <div class="cta">
-        <a class="btn btn-main" href="https://m.me/61597879996722" target="_blank" rel="noopener">ابعت رسالة على ماسنجر</a>
-        <a class="btn btn-ghost" href="https://www.facebook.com/profile.php?id=61597879996722" target="_blank" rel="noopener">صفحتنا على فيسبوك</a>
-        <a class="btn btn-ghost" id="wa" href="#" target="_blank" rel="noopener" hidden>واتساب</a>
-      </div>
+<!-- ================= CTA ================= -->
+<section class="cta" id="contact">
+  <div class="marquee" aria-hidden="true"><div class="marquee-track">
+    <span>ابعتلنا رسالة</span><span>نسخة تجريبية ببلاش</span><span>عربي و English</span><span>حجز على واتساب</span><span>1000 جنيه بس</span>
+    <span>ابعتلنا رسالة</span><span>نسخة تجريبية ببلاش</span><span>عربي و English</span><span>حجز على واتساب</span><span>1000 جنيه بس</span>
+  </div></div>
+  <div class="wrap cta-in">
+    <h2 data-split>جاهز تفتح<br>نافذتك؟</h2>
+    <p>ابعتلنا رسالة فيها اسم البيزنس ومجاله، وهنرد عليك ونبدأ النسخة التجريبية.</p>
+    <div class="row">
+      <a class="btn btn-ink" href="https://m.me/61597879996722" target="_blank" rel="noopener">ابعت رسالة على ماسنجر <span class="arr">←</span></a>
+      <a class="btn btn-line" href="https://www.facebook.com/profile.php?id=61597879996722" target="_blank" rel="noopener">صفحتنا على فيسبوك</a>
+      <a class="btn btn-line" id="wa" href="#" target="_blank" rel="noopener" hidden>واتساب</a>
     </div>
   </div>
 </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <a href="#" class="brand"><img src="favicon.svg" alt="" style="width:30px;height:30px"><span>نافذة ويب — <span class="en">Nafiza Web</span></span></a>
-    <span>© <span id="yr"></span> نافذة ويب. بوابتك الرقمية لعملاء أكثر.</span>
-  </div>
+  <div class="wrap"><span><b>نافذة ويب</b> — <span class="mono">Nafiza Web</span></span><span>© <span id="yr"></span> بوابتك الرقمية لعملاء أكثر.</span></div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
 <script>
-  // حط رقم واتساب البيزنس هنا لما يبقى جاهز، بالصيغة الدولية من غير + (مثال: 201xxxxxxxxx)
-  const WHATSAPP_NUMBER = "";
-  if (WHATSAPP_NUMBER) {
-    const wa = document.getElementById("wa");
-    wa.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent("أهلًا، عايز أعرف تفاصيل عن عمل موقع");
-    wa.hidden = false;
+// حط رقم واتساب البيزنس هنا لما يبقى جاهز، بالصيغة الدولية من غير + (مثال: 201xxxxxxxxx)
+const WHATSAPP_NUMBER = "";
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+$("#yr").textContent = new Date().getFullYear();
+if (WHATSAPP_NUMBER) {
+  const wa = $("#wa");
+  wa.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent("أهلًا، عايز أعرف تفاصيل عن عمل موقع");
+  wa.hidden = false;
+}
+
+// تكبير الموقع الحي جوه الإطار على قد عرضه
+function fitLive() {
+  $$(".live-screen").forEach(s => {
+    const sc = s.clientWidth / 1280;
+    s.querySelector("iframe").style.transform = `scale(${sc})`;
+    s.style.height = Math.min(800 * sc, 620) + "px";
+  });
+}
+fitLive(); addEventListener("resize", fitLive);
+
+const root = document.documentElement;
+const motionOK = root.classList.contains("motion") && window.gsap && window.ScrollTrigger;
+if (!motionOK) root.classList.remove("motion");
+else initMotion();
+
+// تقسيم العنوان لكلمات (مش حروف، عشان الحروف العربي تفضل متوصلة)
+function splitWords(el) {
+  const walk = node => {
+    [...node.childNodes].forEach(ch => {
+      if (ch.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        ch.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          const w = document.createElement("span"); w.className = "w";
+          const i = document.createElement("span"); i.className = "wi"; i.textContent = part;
+          w.appendChild(i); frag.appendChild(w);
+        });
+        ch.replaceWith(frag);
+      } else if (ch.nodeType === 1 && ch.tagName !== "BR") walk(ch);
+    });
+  };
+  walk(el);
+}
+
+function initMotion() {
+  gsap.registerPlugin(ScrollTrigger);
+
+  // سكرول ناعم
+  if (window.Lenis) {
+    const lenis = new Lenis({ lerp: 0.1 });
+    window.__lenis = lenis;
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    $$('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+      const id = a.getAttribute("href");
+      if (id.length > 1 && $(id)) { e.preventDefault(); lenis.scrollTo($(id)); }
+      else if (id === "#") { e.preventDefault(); lenis.scrollTo(0); }
+    }));
   }
-  document.getElementById("yr").textContent = new Date().getFullYear();
-  document.querySelectorAll("#links a").forEach(a => a.addEventListener("click", () => document.getElementById("links").classList.remove("open")));
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
-  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  // شريط التقدم
+  gsap.to(".progress", { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.3 } });
+
+  // ---------- INTRO: ادخل من النافذة ----------
+  const portal = $(".portal"), bar = $(".portal-bar"), inner = $(".portal-inner");
+  const win = () => {
+    const vw = innerWidth, vh = innerHeight;
+    const w = Math.min(620, vw * 0.86), h = Math.min(330, vh * 0.34);
+    const cx = vw / 2, cy = vh * 0.62;
+    return { t: cy - h / 2 + 20, l: cx - w / 2, r: vw - (cx + w / 2), b: vh - (cy + h / 2) - 20, w, cy };
+  };
+  const placeBar = () => { const R = win(); gsap.set(bar, { top: R.t - 40, left: R.l, width: R.w }); };
+  placeBar();
+  const startClip = () => { const R = win(); return `inset(${R.t}px ${R.r}px ${R.b}px ${R.l}px round 0px 0px 14px 14px)`; };
+
+  const itl = gsap.timeline({
+    scrollTrigger: { trigger: ".intro", start: "top top", end: "+=170%", scrub: 1, pin: true, invalidateOnRefresh: true, onRefresh: placeBar }
+  });
+  itl.fromTo(portal, { clipPath: startClip }, { clipPath: "inset(0px 0px 0px 0px round 0px 0px 0px 0px)", ease: "power2.inOut", duration: 1 }, 0)
+     .fromTo(inner, { y: () => win().cy - innerHeight / 2, scale: 1.3 }, { y: 0, scale: 1, ease: "power2.inOut", duration: 1 }, 0)
+     .to(bar, { y: () => -win().t, opacity: 0, ease: "power2.in", duration: 0.45 }, 0)
+     .to(".intro-title", { y: () => -innerHeight * 0.25, opacity: 0, ease: "power2.in", duration: 0.5 }, 0)
+     .to(".intro-meta", { opacity: 0, duration: 0.2 }, 0)
+     .from(".portal-copy p", { opacity: 0, y: 30, duration: 0.3 }, 0.75);
+
+  // ---------- BUILD: الموقع بيتبني ----------
+  const steps = $$(".step-item");
+  const setStep = i => steps.forEach((s, k) => s.classList.toggle("on", k === i));
+  gsap.set(".d-ar, .d-en", { opacity: 0 });
+  gsap.set(".wa", { scale: 0 });
+  gsap.set(".bubble", { opacity: 0, y: 12 });
+  const phoneW = () => Math.min(270, $(".mock-stage").clientWidth * 0.74);
+
+  const btl = gsap.timeline({
+    defaults: { ease: "power2.out" },
+    scrollTrigger: {
+      trigger: ".build", start: "top top", end: "+=420%", scrub: 1, pin: true, invalidateOnRefresh: true,
+      onUpdate: s => setStep(Math.min(4, Math.floor(s.progress * 5.02)))
+    }
+  });
+  btl.to({}, { duration: 0.6 })
+     .to(".wire", { opacity: 0, duration: 0.5 })
+     .to(".d-ar", { opacity: 1, duration: 0.3 }, "<")
+     .from(".d-ar .blk", { y: 40, opacity: 0, stagger: 0.08, duration: 0.6 }, "<")
+     .to({}, { duration: 0.6 })
+     .to(".d-ar", { opacity: 0, duration: 0.5 })
+     .to(".d-en", { opacity: 1, duration: 0.5 }, "<")
+     .to({}, { duration: 0.6 })
+     .to(".wa", { scale: 1, duration: 0.5, ease: "back.out(2.2)" })
+     .to(".bubble", { opacity: 1, y: 0, duration: 0.4 })
+     .to({}, { duration: 0.5 })
+     .to(".mock", { width: phoneW, borderRadius: 34, boxShadow: "0 0 0 9px #2a2a2a, 0 40px 80px rgba(0,0,0,.45)", duration: 1, ease: "power3.inOut" })
+     .to(".mock-bar", { height: 0, duration: 0.5 }, "<")
+     .to({}, { duration: 0.4 });
+
+  // ---------- FIELDS: سكرول بالعرض ----------
+  const track = $(".track");
+  const dist = () => Math.max(0, track.scrollWidth - innerWidth);
+  gsap.to(track, {
+    x: dist, ease: "none",
+    scrollTrigger: { trigger: ".fields", start: "top top", end: () => "+=" + dist(), pin: true, scrub: 1, invalidateOnRefresh: true }
+  });
+
+  // ---------- LIVE: الشاشة بتتفتح ----------
+  gsap.fromTo(".live-frame", { rotateX: 24, scale: 0.88, y: 40 }, {
+    rotateX: 0, scale: 1, y: 0, ease: "none",
+    scrollTrigger: { trigger: ".live-persp", start: "top 95%", end: "top 35%", scrub: 1 }
+  });
+
+  // ---------- PRICE: العداد ----------
+  const cnt = $(".count"), o = { v: 0 };
+  cnt.textContent = "0";
+  gsap.to(o, { v: 1000, duration: 1.8, ease: "power3.out", onUpdate: () => cnt.textContent = Math.round(o.v),
+    scrollTrigger: { trigger: ".price", start: "top 70%" } });
+  gsap.from(".incl li", { opacity: 0, x: -20, stagger: 0.07, duration: 0.6, scrollTrigger: { trigger: ".incl", start: "top 85%" } });
+
+  // ---------- كروت الخطوات: اللي تحت بيصغر ----------
+  $$(".card").forEach((c, i, all) => {
+    if (i === all.length - 1) return;
+    gsap.to(c, { scale: 0.94, ease: "none",
+      scrollTrigger: { trigger: all[i + 1], start: "top 85%", end: "top 30%", scrub: true } });
+  });
+
+  // ---------- ظهور العناوين كلمة كلمة ----------
+  $$("[data-split]").forEach(el => {
+    splitWords(el);
+    gsap.from(el.querySelectorAll(".wi"), { yPercent: 115, duration: 1, ease: "power4.out", stagger: 0.07,
+      scrollTrigger: { trigger: el, start: "top 88%" } });
+  });
+
+  document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
+  addEventListener("load", () => ScrollTrigger.refresh());
+}
 </script>
 </body>
 </html>
