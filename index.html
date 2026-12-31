@@ -184,6 +184,12 @@ html:not(.motion) .wire,html:not(.motion) .d-en{display:none}
 .live-screen iframe{position:absolute;top:0;right:0;width:1280px;height:800px;border:0;transform-origin:top right}
 .live-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .live-note{color:var(--muted);font-size:13.5px;margin-top:14px}
+.demo-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.demo-tabs button{font-family:inherit;font-size:14px;font-weight:600;padding:9px 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.demo-tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.demo-tabs button:hover{background:var(--paper2)}
+.demo-tabs button[aria-selected="true"]:hover{background:var(--ink)}
+@media (max-width:700px){.demo-tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-6vw;padding-inline:6vw;scrollbar-width:none}.demo-tabs button{flex:none}}
 
 /* ---------- price ---------- */
 .price{background:var(--ink);color:var(--paper);padding:130px 0;overflow:hidden}
@@ -388,20 +394,28 @@ footer b{color:var(--paper)}
 <section class="live" id="work">
   <div class="wrap">
     <div class="live-head">
-      <div><span class="label">نموذج حي</span><h2 data-split>مش كلام.<br><span class="acc">جرّبه بنفسك.</span></h2></div>
-      <p>ده موقع نموذج لعيادة أسنان، شغال دلوقتي على النت. افتحه من موبايلك، اقلبه إنجليزي، ودوس على "احجز".</p>
+      <div><span class="label">نماذج حية</span><h2 data-split>مش كلام.<br><span class="acc">جرّبه بنفسك.</span></h2></div>
+      <p>6 مواقع نموذج لمجالات مختلفة، شغالين دلوقتي على النت. كل واحد بشخصيته، وألوانه بتتغير لألوان علامتك.</p>
+    </div>
+    <div class="demo-tabs" id="demoTabs" role="tablist">
+      <button role="tab" aria-selected="true" data-demo="dental" data-name="أتيليه الابتسامة">أسنان</button>
+      <button role="tab" aria-selected="false" data-demo="skin" data-name="نَضرة">جلدية وتجميل</button>
+      <button role="tab" aria-selected="false" data-demo="cafe" data-name="رُكن كافيه">كافيه</button>
+      <button role="tab" aria-selected="false" data-demo="grill" data-name="فحم وتوابل">مطعم</button>
+      <button role="tab" aria-selected="false" data-demo="barber" data-name="استوديو مِقص">صالون</button>
+      <button role="tab" aria-selected="false" data-demo="factory" data-name="الصفوة">مصنع</button>
     </div>
     <div class="live-persp">
       <div class="live-frame">
-        <div class="live-bar"><i></i><i></i><i></i><span class="mono">nafizaweb.github.io/lumaa-dental</span></div>
-        <div class="live-screen"><iframe src="https://nafizaweb.github.io/lumaa-dental/" title="نموذج موقع عيادة أسنان" loading="lazy" tabindex="-1"></iframe></div>
+        <div class="live-bar"><i></i><i></i><i></i><span class="mono" id="demoUrl">nafizaweb.github.io/demos/dental</span></div>
+        <div class="live-screen"><iframe id="demoFrame" src="https://nafizaweb.github.io/demos/dental/" title="موقع نموذج" loading="lazy" tabindex="-1"></iframe></div>
       </div>
     </div>
     <div class="live-cta">
-      <a class="btn btn-ink" href="https://nafizaweb.github.io/lumaa-dental/" target="_blank" rel="noopener">افتح الموقع <span class="arr">←</span></a>
-      <a class="btn btn-line" href="https://nafizaweb.github.io/lumaa-dental/admin.html" target="_blank" rel="noopener">جرّب لوحة التحكم</a>
+      <a class="btn btn-ink" id="demoOpen" href="https://nafizaweb.github.io/demos/dental/" target="_blank" rel="noopener">افتح الموقع <span class="arr">←</span></a>
+      <a class="btn btn-line" href="#contact">عايز واحد زيه</a>
     </div>
-    <p class="live-note">الأرقام والبيانات اللي في النموذج للعرض بس.</p>
+    <p class="live-note">النماذج للعرض بس: الأسماء والأرقام والأسعار فيها مش حقيقية. جرّب زرار "ألوان علامتك" جوه أي نموذج.</p>
   </div>
 </section>
 
@@ -506,6 +520,16 @@ function fitLive() {
   });
 }
 fitLive(); addEventListener("resize", fitLive);
+
+// تبديل النماذج
+const DEMO_BASE = "https://nafizaweb.github.io/demos/";
+$$("#demoTabs button").forEach(b => b.addEventListener("click", () => {
+  $$("#demoTabs button").forEach(x => x.setAttribute("aria-selected", x === b));
+  const url = DEMO_BASE + b.dataset.demo + "/";
+  $("#demoFrame").src = url; $("#demoOpen").href = url;
+  $("#demoFrame").title = "نموذج: " + b.dataset.name;
+  $("#demoUrl").textContent = "nafizaweb.github.io/demos/" + b.dataset.demo;
+}));
 
 const root = document.documentElement;
 const motionOK = root.classList.contains("motion") && window.gsap && window.ScrollTrigger;
